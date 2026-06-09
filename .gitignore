@@ -1,0 +1,26 @@
+# 忽略 Python 缓存和虚拟环境
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# 忽略 GraphRAG 运行生成的巨量索引数据和缓存（必须忽略，否则传不上去）
+output/
+input/
+cache/
+*.db
+
+# 忽略本地配置文件和密钥
+.env
+.vscode/
+.idea/
+
+
+# 忽略 GraphRAG 的缓存和数据库
+chroma_db/
+output/
+cache/
+*.sqlite3
+*.bin
+.env
+__pycache__/

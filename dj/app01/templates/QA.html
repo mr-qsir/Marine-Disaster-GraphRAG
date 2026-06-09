@@ -1,0 +1,487 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>聊天机器人网站</title>
+    <style>
+        h1 {
+            text-align: center;
+            font-family: 华文彩云, serif;
+            font-size: 35px;
+            background-image: linear-gradient(90deg, red, blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body {
+            background-image: -webkit-linear-gradient(270deg, #90c8e7, #e7afb4);
+            background-position: center 0;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            -webkit-background-size: cover;
+            -o-background-size: cover;
+            -moz-background-size: cover;
+        }
+
+        .chat-send {
+            text-align: center;
+        }
+
+        .chat-send > div {
+        }
+
+        .chatting {
+            position: relative; /*相对定位*/
+        {#color: black;#}{#border: 2px solid;#} border: 2px solid transparent;
+            border-radius: 30px;
+            background-clip: padding-box, border-box;
+            background-origin: padding-box, border-box;
+            background-position: center 0;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            -webkit-background-size: cover;
+            -o-background-size: cover;
+            -moz-background-size: cover;
+            background-image: -webkit-linear-gradient(270deg, #90c8e7, #e7afb4), linear-gradient(90deg, red, blue);
+            text-align: center;
+            overflow-y: scroll;
+            margin: auto; /*居中*/
+            width: 500px;
+            height: 600px;
+        }
+
+        .chatting > .blank-line {
+            position: relative;
+            height: 40px;
+        }
+
+        .sender {
+            clear: both;
+        }
+
+        .sender div:nth-of-type(1) {
+            float: left;
+            margin: 0 0 0 5px;
+        }
+
+        .sender div:nth-of-type(2) {
+            float: left;
+            max-width: 365px;
+            text-align: left;
+            background-color: rgba(0, 191, 255, 0.5);
+            margin: 2px 20px 10px 10px;
+            padding: 10px 10px 10px 0;
+            border-radius: 10px;
+        }
+
+        .receiver div:first-child img, .sender div:first-child img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .receiver {
+            clear: both;
+        }
+
+        .receiver div:nth-child(1) {
+            float: right;
+            margin: 0 5px 0 0;
+        }
+
+        .receiver div:nth-of-type(2) {
+            float: right;
+            max-width: 365px;
+            text-align: left;
+            background-color: rgba(222, 184, 135, 0.8);
+            margin: 2px 10px 10px 20px;
+            padding: 10px 0 10px 10px;
+            border-radius: 10px;
+        }
+
+        .left_triangle {
+            height: 0;
+            width: 0;
+            border-width: 8px;
+            border-style: solid;
+            border-color: transparent rgba(0, 191, 255, 0.5) transparent transparent;
+            position: relative;
+            left: -21px;
+            top: 3px;
+        }
+
+        .right_triangle {
+            height: 0;
+            width: 0;
+            border-width: 8px;
+            border-style: solid;
+            border-color: transparent transparent transparent rgba(222, 184, 135, 0.8);
+            position: relative;
+            right: -21px;
+            top: 3px;
+        }
+
+        .chat-text {
+            font-family: 华文宋体, serif;
+            font-size: 20px;
+        }
+
+        .sending {
+            position: relative; /*相对定位*/
+        {#color: #000;#}{#border: 2px solid #000;#}{#border-radius: 30px;#} text-align: center;
+            margin: auto; /*居中*/
+            width: 800px;
+            height: 200px;
+        }
+
+        .sending-1 input {
+            position: relative;
+            margin-top: 20px;
+            margin-left: 20px;
+            left: 30px;
+            height: 45px;
+        }
+
+        .tt-1 {
+            font-family: 华文楷体, serif;
+            font-size: 20px;
+            width: 480px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 0;
+        }
+
+        .btn-1 {
+            background-color: rgba(72, 0, 255, 0.5);
+            width: 100px;
+            border: 1px solid rgba(11, 31, 232, 0.5);
+            font-size: 35px;
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 华文行楷, serif;
+            letter-spacing: 5px;
+            border-radius: 15px;
+        {# 边沿距离 #} margin-right: 50px;
+        }
+
+        .btn-1:hover {
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.6);
+            color: rgba(0, 0, 0, 0.6)
+        }
+
+        .btn-2 {
+            position: relative;
+            margin-top: 25px;
+            margin-left: 20px;
+            left: 0;
+            height: 45px;
+            background-color: rgba(17, 0, 255, 0.5);
+        {#width: 100px;#} border: 1px solid rgba(11, 40, 232, 0.5);
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 华文楷体, serif;
+            letter-spacing: 0;
+            border-radius: 10px;
+        }
+
+        .btn-2:hover {
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.6);
+            color: rgba(0, 0, 0, 0.6)
+        }
+
+        .btn-3 {
+            position: relative;
+            margin-top: 25px;
+            margin-left: 20px;
+            left: 0;
+            height: 45px;
+            background-color: rgba(191, 0, 255, 0.5);
+        {#width: 100px;#} border: 1px solid rgba(191, 11, 232, 0.5);
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 华文楷体, serif;
+            letter-spacing: 0;
+            border-radius: 10px;
+        }
+
+        .btn-3:hover {
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.6);
+            color: rgba(0, 0, 0, 0.6)
+        }
+    </style>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+</head>
+<body>
+<h1>互动式聊天机器人</h1>
+<div class="chat-send">
+    <div id="chatting-s" class="chatting">
+        <div class="blank-line"></div>
+        <!-- Right -->
+        <div class="receiver">
+            <div>
+                <img src="{% static 'img/hand_pt2.jpg' %}">
+            </div>
+            <div>
+                <div class="right_triangle"></div>
+                <span class="chat-text">你好，机器人！</span>
+            </div>
+        </div>
+        <!-- Left -->
+        <div class="sender">
+            <div>
+                <img src="{% static 'img/hand_pt1.jpg' %}">
+            </div>
+            <div>
+                <div class="left_triangle"></div>
+                <span class="chat-text">你好呀！有什么可以帮到你的呢？</span>
+            </div>
+        </div>
+    </div>
+    <div class="sending">
+        <form id="form1" class="sending-1" onsubmit="return false"><!-- 取消submit回车提交 -->
+            <input type="text" name="tt1" class="tt-1" placeholder="输入问题，例:“绿潮的成因”"/>
+            <input id="btn1" type="button" class="btn-1" value="查询"/>
+        </form>
+        <div>
+            <input type="button" class="btn-2" name="btn2-1" id="btn2_1" value="绿潮的成因"/>
+            <input type="button" class="btn-2" name="btn2-2" id="btn2_2" value="赤潮的成因"/>
+            <input type="button" class="btn-2" name="btn2-3" id="btn2_3" value="地震海啸的多发地"/>
+        </div>
+        <div>
+            <input type="button" class="btn-3" name="btn2-4" id="btn2_4" value="台风浪的危害"/>
+            <input type="button" class="btn-3" name="btn2-5" id="btn2_5" value="温带风暴的避灾措施"/>
+        </div>
+
+    </div>
+</div>
+<script type="text/javascript">
+    //$('body').keydown(function (e) {
+    //    if (e.keyCode === 13) {//取消回车响应
+    //        return false;
+    //    }
+    //});
+    $(function () {
+        //页面框架加载完成之后代码自动执行
+        bindBtn1Event();
+        bindBtn2_1Event();
+        bindBtn2_2Event();
+        bindBtn2_3Event();
+        bindBtn2_4Event();
+        bindBtn2_5Event();
+    })
+
+    function bindBtn1Event() {
+        $("#btn1").click(function () {
+            $.ajax({
+                url: '/QA/ajax/',
+                type: "post",
+                data: $("#form1").serialize(),
+                dataType: "JSON",
+                success: function (res) {
+                    console.log(res);
+                    console.log(res.status);
+                    console.log(res.data);
+                    $("#btn2_1").val(res.data[2][0]);
+                    $("#btn2_2").val(res.data[2][1]);
+                    $("#btn2_3").val(res.data[2][2]);
+                    $("#btn2_4").val(res.data[2][3]);
+                    $("#btn2_5").val(res.data[2][4]);
+                    const html = [];
+                    html.push('<div class="receiver"><div><img src="{% static 'img/hand_pt2.jpg' %}"></div><div>')
+                    html.push('<div class="right_triangle"></div>')
+                    html.push('<span class="chat-text"> ' + res.data[1] + ' </span></div></div>')
+                    html.push("<div class='sender'><div><img src='{% static "img/hand_pt1.jpg" %}'></div><div>")
+                    html.push("<div class='left_triangle'></div>")
+                    html.push("<span class='chat-text'> " + res.data[0] + " </span></div></div>")
+                    $(".chatting").append(html.join(""));
+                    const divscll = document.getElementById('chatting-s');//装消息的div
+                    divscll.scrollTop = divscll.scrollHeight;
+                },
+                error: function () {
+                }
+            })
+        })
+    }
+
+    function bindBtn2_1Event() {
+        $("#btn2_1").click(function () {
+            $.ajax({
+                url: '/QA/ajax/',
+                type: "post",
+                data: {
+                    tt1: $("#btn2_1").val(),
+                },
+                dataType: "JSON",
+                success: function (res) {
+                    console.log(res);
+                    console.log(res.status);
+                    console.log(res.data);
+                    $("#btn2_1").val(res.data[2][0]);
+                    $("#btn2_2").val(res.data[2][1]);
+                    $("#btn2_3").val(res.data[2][2]);
+                    $("#btn2_4").val(res.data[2][3]);
+                    $("#btn2_5").val(res.data[2][4]);
+                    var html = [];
+                    html.push('<div class="receiver"><div><img src="{% static 'img/hand_pt2.jpg' %}"></div><div>')
+                    html.push('<div class="right_triangle"></div>')
+                    html.push('<span class="chat-text"> ' + res.data[1] + ' </span></div></div>')
+                    html.push("<div class='sender'><div><img src='{% static "img/hand_pt1.jpg" %}'></div><div>")
+                    html.push("<div class='left_triangle'></div>")
+                    html.push("<span class='chat-text'> " + res.data[0] + " </span></div></div>")
+                    $(".chatting").append(html.join(""));
+                    const divscll = document.getElementById('chatting-s');//装消息的div
+                    divscll.scrollTop = divscll.scrollHeight;
+                },
+                error: function () {
+                }
+            })
+        })
+    }
+
+    function bindBtn2_2Event() {
+        $("#btn2_2").click(function () {
+            $.ajax({
+                url: '/QA/ajax/',
+                type: "post",
+                data: {
+                    tt1: $("#btn2_2").val(),
+                },
+                dataType: "JSON",
+                success: function (res) {
+                    console.log(res);
+                    console.log(res.status);
+                    console.log(res.data);
+                    $("#btn2_1").val(res.data[2][0]);
+                    $("#btn2_2").val(res.data[2][1]);
+                    $("#btn2_3").val(res.data[2][2]);
+                    $("#btn2_4").val(res.data[2][3]);
+                    $("#btn2_5").val(res.data[2][4]);
+                    var html = [];
+                    html.push('<div class="receiver"><div><img src="{% static 'img/hand_pt2.jpg' %}"></div><div>')
+                    html.push('<div class="right_triangle"></div>')
+                    html.push('<span class="chat-text"> ' + res.data[1] + ' </span></div></div>')
+                    html.push("<div class='sender'><div><img src='{% static "img/hand_pt1.jpg" %}'></div><div>")
+                    html.push("<div class='left_triangle'></div>")
+                    html.push("<span class='chat-text'> " + res.data[0] + " </span></div></div>")
+                    $(".chatting").append(html.join(""));
+                    const divscll = document.getElementById('chatting-s');//装消息的div
+                    divscll.scrollTop = divscll.scrollHeight;
+                },
+                error: function () {
+                }
+            })
+        })
+    }
+
+    function bindBtn2_3Event() {
+        $("#btn2_3").click(function () {
+            $.ajax({
+                url: '/QA/ajax/',
+                type: "post",
+                data: {
+                    tt1: $("#btn2_3").val(),
+                },
+                dataType: "JSON",
+                success: function (res) {
+                    console.log(res);
+                    console.log(res.status);
+                    console.log(res.data);
+                    $("#btn2_1").val(res.data[2][0]);
+                    $("#btn2_2").val(res.data[2][1]);
+                    $("#btn2_3").val(res.data[2][2]);
+                    $("#btn2_4").val(res.data[2][3]);
+                    $("#btn2_5").val(res.data[2][4]);
+                    var html = [];
+                    html.push('<div class="receiver"><div><img src="{% static 'img/hand_pt2.jpg' %}"></div><div>')
+                    html.push('<div class="right_triangle"></div>')
+                    html.push('<span class="chat-text"> ' + res.data[1] + ' </span></div></div>')
+                    html.push("<div class='sender'><div><img src='{% static "img/hand_pt1.jpg" %}'></div><div>")
+                    html.push("<div class='left_triangle'></div>")
+                    html.push("<span class='chat-text'> " + res.data[0] + " </span></div></div>")
+                    $(".chatting").append(html.join(""));
+                    const divscll = document.getElementById('chatting-s');//装消息的div
+                    divscll.scrollTop = divscll.scrollHeight;
+                },
+                error: function () {
+                }
+            })
+        })
+    }
+
+    function bindBtn2_4Event() {
+        $("#btn2_4").click(function () {
+            $.ajax({
+                url: '/QA/ajax/',
+                type: "post",
+                data: {
+                    tt1: $("#btn2_4").val(),
+                },
+                dataType: "JSON",
+                success: function (res) {
+                    console.log(res);
+                    console.log(res.status);
+                    console.log(res.data);
+                    $("#btn2_1").val(res.data[2][0]);
+                    $("#btn2_2").val(res.data[2][1]);
+                    $("#btn2_3").val(res.data[2][2]);
+                    $("#btn2_4").val(res.data[2][3]);
+                    $("#btn2_5").val(res.data[2][4]);
+                    var html = [];
+                    html.push('<div class="receiver"><div><img src="{% static 'img/hand_pt2.jpg' %}"></div><div>')
+                    html.push('<div class="right_triangle"></div>')
+                    html.push('<span class="chat-text"> ' + res.data[1] + ' </span></div></div>')
+                    html.push("<div class='sender'><div><img src='{% static "img/hand_pt1.jpg" %}'></div><div>")
+                    html.push("<div class='left_triangle'></div>")
+                    html.push("<span class='chat-text'> " + res.data[0] + " </span></div></div>")
+                    $(".chatting").append(html.join(""));
+                    const divscll = document.getElementById('chatting-s');//装消息的div
+                    divscll.scrollTop = divscll.scrollHeight;
+                },
+                error: function () {
+                }
+            })
+        })
+    }
+
+    function bindBtn2_5Event() {
+        $("#btn2_5").click(function () {
+            $.ajax({
+                url: '/QA/ajax/',
+                type: "post",
+                data: {
+                    tt1: $("#btn2_5").val(),
+                },
+                dataType: "JSON",
+                success: function (res) {
+                    console.log(res);
+                    console.log(res.status);
+                    console.log(res.data);
+                    $("#btn2_1").val(res.data[2][0]);
+                    $("#btn2_2").val(res.data[2][1]);
+                    $("#btn2_3").val(res.data[2][2]);
+                    $("#btn2_4").val(res.data[2][3]);
+                    $("#btn2_5").val(res.data[2][4]);
+                    var html = [];
+                    html.push('<div class="receiver"><div><img src="{% static 'img/hand_pt2.jpg' %}"></div><div>')
+                    html.push('<div class="right_triangle"></div>')
+                    html.push('<span class="chat-text"> ' + res.data[1] + ' </span></div></div>')
+                    html.push("<div class='sender'><div><img src='{% static "img/hand_pt1.jpg" %}'></div><div>")
+                    html.push("<div class='left_triangle'></div>")
+                    html.push("<span class='chat-text'> " + res.data[0] + " </span></div></div>")
+                    $(".chatting").append(html.join(""));
+                    const divscll = document.getElementById('chatting-s');//装消息的div
+                    divscll.scrollTop = divscll.scrollHeight;
+                },
+                error: function () {
+                }
+            })
+        })
+    }
+</script>
+</body>
+</html>

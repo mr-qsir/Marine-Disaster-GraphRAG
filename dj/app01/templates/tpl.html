@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>模板语法</h1>
+<div>{{ n1 }}</div>
+<div>{{ n2 }}</div>
+<div>{{ n2.0 }}</div>
+<div>{{ n2.1 }}</div>
+<div>
+    {% for item in n2 %}
+        <span>{{ item }}</span>
+    {% endfor %}
+</div>
+<div>
+    {{ n3.name }}
+    {{ n3.age }}
+    {{ n3.idcard }}
+    {{ n3.num }}
+</div>
+<div>
+    {% for key in n3.keys %}
+        <span>{{ key }}</span>
+    {% endfor %}
+</div>
+<div>
+    {% for value in n3.values %}
+        <span>{{ value }}</span>
+    {% endfor %}
+</div>
+<div>
+    {% for k,v in n3.items %}
+        <span>{{ k }} = {{ v }}</span>
+    {% endfor %}
+</div>
+<div>
+    {{ n4.1 }}
+</div>
+</body>
+</html>

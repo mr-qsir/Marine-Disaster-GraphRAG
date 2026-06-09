@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>海洋减灾主题网站</title>
+    <style>
+        .bt1 {
+            background-color: dodgerblue;
+            color: white;
+            width: 300px;
+            height: 80px;
+            border: 0;
+             font-size: 40px;
+            font-family: 华文行楷, serif;
+            letter-spacing: 5px;
+            border-radius: 30px;
+            {# 边沿距离 #}
+            margin-right: 50px;
+
+        }
+
+        .bt1:hover {
+            background-color: darkblue;
+        }
+
+        .bt2 {
+            background-color: #f66f6a;
+            color: white;
+            width: 300px;
+            height: 80px;
+            border: 0;
+            font-size: 40px;
+            font-family: 华文行楷, serif;
+            letter-spacing: 5px;
+            border-radius: 30px;
+            {# 边沿距离 #}
+            margin-left: 50px;
+
+        }
+
+        .bt2:hover {
+            background-color: darkred;
+        }
+
+        .v1 {
+        {# 边界距离 #}
+        {#border-bottom: 20px;#}
+            text-align: center;
+        {# 边沿距离 #}
+            margin-top: 10%;
+        }
+
+
+        h1 {
+        {# 边沿距离 #}
+            margin-top: 10%;
+        {# 文本排列 #}
+            text-align: center;
+            font-size: 75px;
+            font-family: 华文楷体, serif;
+        }
+
+        body {
+            {#background-image: url("../static/img/bg_index1.jpg");#}
+            background-image: -webkit-linear-gradient(270deg, DeepSkyBlue, BurlyWood);
+            background-position: center 0;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            -webkit-background-size: cover;
+            -o-background-size: cover;
+            -moz-background-size: cover;
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<div class="v2">
+    <h1>海洋减灾主题网站</h1>
+    <div class="v1">
+        <a href="/QA/" target="_blank"><button class="bt1">问答系统</button></a> <!-- 打开新窗口 -->
+        <a href="/Graph1/" target="_blank"><button class="bt2">图谱展示</button></a> <!-- 打开新窗口 -->
+    </div>
+</div>
+</body>
+</html>

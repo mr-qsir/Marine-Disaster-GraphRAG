@@ -1,0 +1,11 @@
+streamlit 
+langchain 
+langchain-core 
+langchain-community 
+langchain-openai 
+langchain-huggingface 
+langchain-text-splitters 
+chromadb 
+neo4j 
+pyvis 
+watchdog 
